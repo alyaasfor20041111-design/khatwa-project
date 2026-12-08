@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Accordion from '../components/ui/Accordion'
 import PlanCard from './pricing/PlanCard'
-import ReviewCard from './pricing/ReviewCard'
+import ReviewCard from '../components/cards/ReviewCard'
 import { billingPeriods, plans, pricingFaqs, reviews } from '../data/pricing'
 
 const section = 'bg-input font-primary transition-colors duration-500 dark:bg-bg-dark'

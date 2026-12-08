@@ -1,7 +1,7 @@
 export const audiences = [
-  { id: 'all', label: 'عام' },
-  { id: 'employee', label: 'للموظف' },
-  { id: 'employer', label: 'لصاحب العمل' },
+  { value: 'all', label: 'عام' },
+  { value: 'employee', label: 'للموظف' },
+  { value: 'employer', label: 'لصاحب العمل' },
 ]
 
 export const helpArticles = [
