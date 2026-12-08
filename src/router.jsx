@@ -4,6 +4,7 @@ import BareLayout from './layouts/BareLayout'
 import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
 import Home from './pages/Home'
+import About from './pages/About'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -19,7 +20,7 @@ export const router = createBrowserRouter([
       page('/pricing', 'الأسعار'),
       page('/checkout', 'عملية الدفع'),
       page('/blog', 'المدونة'),
-      page('/about', 'حول خطوة'),
+      { path: '/about', element: <About /> },
       page('/contact', 'التواصل معنا'),
       page('/help', 'مركز المساعدة'),
       page('/policy', 'السياسة والخصوصية'),

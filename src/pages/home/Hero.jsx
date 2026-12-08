@@ -28,7 +28,7 @@ function Hero() {
             </div>
             <h1 className="text-4xl leading-tight font-black text-primaryHeading md:text-5xl lg:text-6xl dark:text-dark-heading">
               مستقبلك يبدأ <br />
-              <WavyHighlight className="mt-2">بخطوة بسيطة معنا</WavyHighlight>
+              <WavyHighlight className="mt-2 text-button">بخطوة بسيطة معنا</WavyHighlight>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed font-medium text-text-muted md:text-xl dark:text-text-muted-dark">
               نحن هنا لنكون رفيقك في رحلة البحث عن شغفك، <span className="text-primaryHeading dark:text-white">بكل ودّ واحترافية.</span> ✨

@@ -36,7 +36,7 @@ function EmployerCta() {
               <h2 className="text-4xl leading-tight font-black text-primaryHeading md:text-6xl dark:text-dark-heading">
                 ابحث عن
                 <br />
-                <WavyHighlight className="mt-2">المبدع المناسب</WavyHighlight>
+                <WavyHighlight className="mt-2 text-button">المبدع المناسب</WavyHighlight>
               </h2>
               <p className="text-lg leading-relaxed font-medium text-text-muted md:text-xl dark:text-text-muted-dark">
                 نحن نساعدك في الوصول إلى <span className="font-bold text-primaryHeading dark:text-white">أفضل الكفاءات</span> بضغطة زر واحدة، لنبني مستقبلك معاً.
