@@ -15,6 +15,11 @@ import Jobs from './pages/Jobs'
 import JobDetails from './pages/JobDetails'
 import Companies from './pages/Companies'
 import CompanyProfile from './pages/CompanyProfile'
+import Login from './pages/auth/Login'
+import Signup from './pages/auth/Signup'
+import ForgotPassword from './pages/auth/ForgotPassword'
+import NewPassword from './pages/auth/NewPassword'
+import Verify from './pages/auth/Verify'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -47,11 +52,11 @@ export const router = createBrowserRouter([
   {
     element: <BareLayout />,
     children: [
-      page('/login', 'تسجيل الدخول'),
-      page('/signup', 'إنشاء حساب جديد'),
-      page('/forgot-password', 'نسيت كلمة المرور'),
-      page('/new-password', 'كلمة المرور الجديدة'),
-      page('/verify', 'التحقق من البريد'),
+      { path: '/login', element: <Login /> },
+      { path: '/signup', element: <Signup /> },
+      { path: '/forgot-password', element: <ForgotPassword /> },
+      { path: '/new-password', element: <NewPassword /> },
+      { path: '/verify', element: <Verify /> },
     ],
   },
 ])
