@@ -8,9 +8,9 @@ import DashedCta from '../components/ui/DashedCta'
 import BlogPreview from '../components/sections/BlogPreview'
 import FirstJob from './blog/FirstJob'
 import FeaturedGuide from './blog/FeaturedGuide'
-import Writers from './blog/Writers'
+import PeopleSection from '../components/sections/PeopleSection'
 import AllPosts from './blog/AllPosts'
-import { blogSections, posts } from '../data/blog'
+import { blogSections, posts, writers } from '../data/blog'
 
 function Blog() {
   const [query, setQuery] = useState('')
@@ -41,7 +41,7 @@ function Blog() {
       <FirstJob />
       <BlogPreview id="featured" line="h-[1px] bg-gradient-to-l from-button/40 to-transparent" className="border-t border-card py-12 md:py-20 dark:border-border-dark" />
       <FeaturedGuide />
-      <Writers />
+      <PeopleSection id="writers" title="أهم" highlight="كتاب المدونة" people={writers} />
       <AllPosts key={term} posts={results} />
     </PageShell>
   )

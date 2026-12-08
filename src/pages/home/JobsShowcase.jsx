@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
 import JobCard from '../../components/cards/JobCard'
 import PulseBadge from '../../components/ui/PulseBadge'
+import SlideLink from '../../components/ui/SlideLink'
 
 function JobsShowcase({ badge, title, highlight, text, jobs, cta }) {
   return (
@@ -19,12 +19,7 @@ function JobsShowcase({ badge, title, highlight, text, jobs, cta }) {
         ))}
       </div>
 
-      <div className="pt-10 text-center">
-        <Link to="/jobs" className="group relative inline-block overflow-hidden rounded-[2.5rem] bg-primaryHeading px-12 py-5 font-black text-white dark:bg-white dark:text-primaryHeading">
-          <span className="relative z-10">{cta}</span>
-          <span className="absolute inset-0 translate-y-full bg-button transition-transform duration-500 group-hover:translate-y-0" />
-        </Link>
-      </div>
+      <SlideLink to="/jobs">{cta}</SlideLink>
     </section>
   )
 }
