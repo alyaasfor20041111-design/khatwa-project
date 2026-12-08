@@ -9,6 +9,8 @@ import Policy from './pages/Policy'
 import Blog from './pages/Blog'
 import Contact from './pages/Contact'
 import HelpCenter from './pages/HelpCenter'
+import Pricing from './pages/Pricing'
+import Checkout from './pages/Checkout'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -21,8 +23,8 @@ export const router = createBrowserRouter([
       page('/jobs/:id', 'تفاصيل الوظيفة'),
       page('/companies', 'الشركات'),
       page('/companies/:id', 'ملف الشركة'),
-      page('/pricing', 'الأسعار'),
-      page('/checkout', 'عملية الدفع'),
+      { path: '/pricing', element: <Pricing /> },
+      { path: '/checkout', element: <Checkout /> },
       { path: '/blog', element: <Blog /> },
       { path: '/about', element: <About /> },
       { path: '/contact', element: <Contact /> },
