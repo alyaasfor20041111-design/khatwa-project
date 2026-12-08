@@ -3,6 +3,7 @@ import PublicLayout from './layouts/PublicLayout'
 import BareLayout from './layouts/BareLayout'
 import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
+import Home from './pages/Home'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -10,7 +11,7 @@ export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
     children: [
-      page('/', 'الصفحة الرئيسية'),
+      { path: '/', element: <Home /> },
       page('/jobs', 'البحث عن وظيفة'),
       page('/jobs/:id', 'تفاصيل الوظيفة'),
       page('/companies', 'الشركات'),
