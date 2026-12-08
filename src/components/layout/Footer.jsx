@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { footerColumns, legalLinks, quickContacts, socials } from '../../data/navigation'
 import AppLink from '../ui/AppLink'
 import Logo from '../ui/Logo'
+import WavyHighlight from '../ui/WavyHighlight'
 
 const year = new Date().getFullYear()
 
@@ -53,12 +54,7 @@ function Footer() {
           <div>
             <h2 className="mb-6 text-5xl leading-tight font-black text-primaryHeading md:text-6xl dark:text-white">
               انضم إلى مستقبل <br />
-              <span className="relative inline-block text-button">
-                التوظيف التقني
-                <svg className="absolute -bottom-2 left-0 h-2 w-full text-button/30" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M0 5 Q 25 0 50 5 T 100 5" fill="none" stroke="currentColor" strokeWidth="2" />
-                </svg>
-              </span>
+              <WavyHighlight strokeWidth={2}>التوظيف التقني</WavyHighlight>
             </h2>
             <p className="max-w-md text-lg font-medium text-text-muted opacity-80 dark:text-text-muted-dark">
               أكثر من 50,000 متخصص تقني يطورون مسارهم المهني عبر خطوة. هل أنت مستعد للخطوة القادمة؟

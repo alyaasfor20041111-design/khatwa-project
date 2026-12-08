@@ -3,6 +3,14 @@ import PublicLayout from './layouts/PublicLayout'
 import BareLayout from './layouts/BareLayout'
 import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
+import Home from './pages/Home'
+import About from './pages/About'
+import Policy from './pages/Policy'
+import Blog from './pages/Blog'
+import Contact from './pages/Contact'
+import HelpCenter from './pages/HelpCenter'
+import Pricing from './pages/Pricing'
+import Checkout from './pages/Checkout'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -10,18 +18,18 @@ export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
     children: [
-      page('/', 'الصفحة الرئيسية'),
+      { path: '/', element: <Home /> },
       page('/jobs', 'البحث عن وظيفة'),
       page('/jobs/:id', 'تفاصيل الوظيفة'),
       page('/companies', 'الشركات'),
       page('/companies/:id', 'ملف الشركة'),
-      page('/pricing', 'الأسعار'),
-      page('/checkout', 'عملية الدفع'),
-      page('/blog', 'المدونة'),
-      page('/about', 'حول خطوة'),
-      page('/contact', 'التواصل معنا'),
-      page('/help', 'مركز المساعدة'),
-      page('/policy', 'السياسة والخصوصية'),
+      { path: '/pricing', element: <Pricing /> },
+      { path: '/checkout', element: <Checkout /> },
+      { path: '/blog', element: <Blog /> },
+      { path: '/about', element: <About /> },
+      { path: '/contact', element: <Contact /> },
+      { path: '/help', element: <HelpCenter /> },
+      { path: '/policy', element: <Policy /> },
       page('/resume', 'السيرة الذاتية'),
       page('/dashboard', 'لوحة التحكم'),
       page('/dashboard/post-job', 'نشر وظيفة'),
