@@ -7,6 +7,8 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Policy from './pages/Policy'
 import Blog from './pages/Blog'
+import Contact from './pages/Contact'
+import HelpCenter from './pages/HelpCenter'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -23,8 +25,8 @@ export const router = createBrowserRouter([
       page('/checkout', 'عملية الدفع'),
       { path: '/blog', element: <Blog /> },
       { path: '/about', element: <About /> },
-      page('/contact', 'التواصل معنا'),
-      page('/help', 'مركز المساعدة'),
+      { path: '/contact', element: <Contact /> },
+      { path: '/help', element: <HelpCenter /> },
       { path: '/policy', element: <Policy /> },
       page('/resume', 'السيرة الذاتية'),
       page('/dashboard', 'لوحة التحكم'),
