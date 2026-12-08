@@ -18,6 +18,7 @@
   --color-night: #0F2420;
   --color-nav-dark: #122D28;
   --color-footer-dark: #0A1614;
+  --color-canvas: #F8FBFB;
 
   --color-button: #21EAC8;
   --color-button-hover: #14D1B1;
@@ -89,5 +90,20 @@
 
   & img {
     mask-image: linear-gradient(to bottom, black 95%, transparent 100%);
+  }
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-card);
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: var(--color-button);
   }
 }

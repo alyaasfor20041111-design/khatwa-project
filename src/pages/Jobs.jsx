@@ -6,7 +6,7 @@ import Pagination from '../components/ui/Pagination'
 import JobListCard from '../components/jobs/JobListCard'
 import SearchWithLocation from '../components/ui/SearchWithLocation'
 import FilterSidebar, { FilterGroup } from '../components/ui/FilterSidebar'
-import { jobListings } from '../data/jobListings'
+import { getAllJobs } from '../utils/publishedJobs'
 import { emptyFilters, filterGroups, locations, sortOptions } from '../data/jobFilters'
 import { filterJobs, sortJobs } from '../utils/jobs'
 import { activeChips } from '../utils/filters'
@@ -17,6 +17,7 @@ const field = 'w-full rounded-xl border border-card bg-white px-3 py-2 text-xs t
 
 function Jobs() {
   const [params] = useSearchParams()
+  const [jobs] = useState(getAllJobs)
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [location, setLocation] = useState('')
   const [filters, setFilters] = useState(emptyFilters)
@@ -25,7 +26,7 @@ function Jobs() {
   const [sort, setSort] = useState('recent')
   const [page, setPage] = useState(1)
 
-  const results = sortJobs(filterJobs(jobListings, { query, location, filters, salary }), sort)
+  const results = sortJobs(filterJobs(jobs, { query, location, filters, salary }), sort)
   const pages = Math.ceil(results.length / perPage)
   const current = Math.min(page, pages || 1)
   const visible = results.slice((current - 1) * perPage, current * perPage)

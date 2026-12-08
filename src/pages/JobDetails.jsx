@@ -6,7 +6,7 @@ import ExpandableText from '../components/ui/ExpandableText'
 import RoleIcon from '../components/jobs/RoleIcon'
 import SimilarJobCard from '../components/jobs/SimilarJobCard'
 import { VerifiedBadge } from '../components/jobs/JobMeta'
-import { jobListings } from '../data/jobListings'
+import { getAllJobs } from '../utils/publishedJobs'
 import { truncate } from '../utils/jobs'
 
 const panel = 'rounded-[2.5rem] border border-card bg-white p-6 transition-all duration-500 sm:p-10 dark:border-border-dark dark:bg-surface-dark'
@@ -68,8 +68,9 @@ function ProfileProgress({ percent = 5 }) {
 
 function JobDetails() {
   const { id } = useParams()
-  const job = jobListings.find((j) => j.id === Number(id)) ?? jobListings[0]
-  const similar = jobListings.filter((j) => j.id !== job.id)
+  const [jobs] = useState(getAllJobs)
+  const job = jobs.find((j) => j.id === Number(id)) ?? jobs[0]
+  const similar = jobs.filter((j) => j.id !== job.id)
   const [showAll, setShowAll] = useState(false)
   const [notice, setNotice] = useState(null)
 
