@@ -11,6 +11,8 @@ import Contact from './pages/Contact'
 import HelpCenter from './pages/HelpCenter'
 import Pricing from './pages/Pricing'
 import Checkout from './pages/Checkout'
+import Jobs from './pages/Jobs'
+import JobDetails from './pages/JobDetails'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -19,8 +21,8 @@ export const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { path: '/', element: <Home /> },
-      page('/jobs', 'البحث عن وظيفة'),
-      page('/jobs/:id', 'تفاصيل الوظيفة'),
+      { path: '/jobs', element: <Jobs /> },
+      { path: '/jobs/:id', element: <JobDetails /> },
       page('/companies', 'الشركات'),
       page('/companies/:id', 'ملف الشركة'),
       { path: '/pricing', element: <Pricing /> },
