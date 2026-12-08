@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import PublicLayout from './layouts/PublicLayout'
 import BareLayout from './layouts/BareLayout'
-import ComingSoon from './pages/ComingSoon'
+import DashboardLayout from './layouts/DashboardLayout'
 import NotFound from './pages/NotFound'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -21,7 +21,11 @@ import ForgotPassword from './pages/auth/ForgotPassword'
 import NewPassword from './pages/auth/NewPassword'
 import Verify from './pages/auth/Verify'
 
-const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
+const page = (path, file, title) => ({
+  path,
+  lazy: () => import(`./pages/dashboard/${file}.jsx`).then((m) => ({ Component: m.default })),
+  handle: { title },
+})
 
 export const router = createBrowserRouter([
   {
@@ -39,14 +43,19 @@ export const router = createBrowserRouter([
       { path: '/contact', element: <Contact /> },
       { path: '/help', element: <HelpCenter /> },
       { path: '/policy', element: <Policy /> },
-      page('/resume', 'السيرة الذاتية'),
-      page('/dashboard', 'لوحة التحكم'),
-      page('/dashboard/post-job', 'نشر وظيفة'),
-      page('/dashboard/messages', 'الرسائل'),
-      page('/dashboard/notifications', 'الإشعارات'),
-      page('/dashboard/activity', 'النشاط'),
-      page('/dashboard/settings', 'إعدادات الحساب'),
       { path: '*', element: <NotFound /> },
+    ],
+  },
+  {
+    element: <DashboardLayout />,
+    children: [
+      page('/dashboard', 'Dashboard', 'لوحة التحكم'),
+      page('/dashboard/post-job', 'PostJob', 'نشر وظيفة'),
+      page('/resume', 'Resume', 'سيرتي الذاتية'),
+      page('/dashboard/notifications', 'Notifications', 'الإشعارات'),
+      page('/dashboard/messages', 'Messages', 'الرسائل'),
+      page('/dashboard/settings', 'Settings', 'إعدادات الحساب'),
+      page('/dashboard/activity', 'Activity', 'النشاط'),
     ],
   },
   {

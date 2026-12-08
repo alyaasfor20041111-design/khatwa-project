@@ -13,7 +13,9 @@
     "@fontsource/almarai": "^5.3.1",
     "@fontsource/tajawal": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
+    "chart.js": "^4.6.3",
     "react": "^19.3.1",
+    "react-chartjs-2": "^6.0.0",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"
   },
