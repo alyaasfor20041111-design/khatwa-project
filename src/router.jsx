@@ -68,4 +68,4 @@ export const router = createBrowserRouter([
       { path: '/verify', element: <Verify /> },
     ],
   },
-])
+], { basename: import.meta.env.BASE_URL })
