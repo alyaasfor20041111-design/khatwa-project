@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primaryHeading: #2D534C;
+  --color-dark-heading: #FFFFFF;
+  --color-text-main: #2D534C;
+  --color-text-muted: #476B65;
+  --color-text-muted-dark: #DEEDEB;
+
+  --color-background: #FFFFFF;
+  --color-bg-dark: #173630;
+  --color-card: #DEEDEB;
+  --color-card-dark: #2D534C;
+  --color-surface: #FFFFFF;
+  --color-surface-dark: #20453E;
+  --color-night: #0F2420;
+  --color-nav-dark: #122D28;
+  --color-footer-dark: #0A1614;
+
+  --color-button: #21EAC8;
+  --color-button-hover: #14D1B1;
+  --color-button-title: #476B65;
+  --color-button-text-dark: #173630;
+
+  --color-icon: #21EAC8;
+  --color-input: #F4FAF9;
+  --color-input-dark: #1A3D36;
+
+  --color-border: #E5E7EB;
+  --color-border-dark: #2D534C;
+
+  --font-primary: "Tajawal", system-ui, sans-serif;
+  --font-secondary: "Almarai", system-ui, sans-serif;
+
+  --text-primary: 30px;
+  --text-secondary: 12px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-primary text-text-main antialiased dark:bg-bg-dark dark:text-white;
+    overflow-x: hidden;
+  }
+}

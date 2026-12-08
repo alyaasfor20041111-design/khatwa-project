@@ -1,0 +1,45 @@
+import { createBrowserRouter } from 'react-router-dom'
+import PublicLayout from './layouts/PublicLayout'
+import BareLayout from './layouts/BareLayout'
+import ComingSoon from './pages/ComingSoon'
+import NotFound from './pages/NotFound'
+
+const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
+
+export const router = createBrowserRouter([
+  {
+    element: <PublicLayout />,
+    children: [
+      page('/', 'الصفحة الرئيسية'),
+      page('/jobs', 'البحث عن وظيفة'),
+      page('/jobs/:id', 'تفاصيل الوظيفة'),
+      page('/companies', 'الشركات'),
+      page('/companies/:id', 'ملف الشركة'),
+      page('/pricing', 'الأسعار'),
+      page('/checkout', 'عملية الدفع'),
+      page('/blog', 'المدونة'),
+      page('/about', 'حول خطوة'),
+      page('/contact', 'التواصل معنا'),
+      page('/help', 'مركز المساعدة'),
+      page('/policy', 'السياسة والخصوصية'),
+      page('/resume', 'السيرة الذاتية'),
+      page('/dashboard', 'لوحة التحكم'),
+      page('/dashboard/post-job', 'نشر وظيفة'),
+      page('/dashboard/messages', 'الرسائل'),
+      page('/dashboard/notifications', 'الإشعارات'),
+      page('/dashboard/activity', 'النشاط'),
+      page('/dashboard/settings', 'إعدادات الحساب'),
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+  {
+    element: <BareLayout />,
+    children: [
+      page('/login', 'تسجيل الدخول'),
+      page('/signup', 'إنشاء حساب جديد'),
+      page('/forgot-password', 'نسيت كلمة المرور'),
+      page('/new-password', 'كلمة المرور الجديدة'),
+      page('/verify', 'التحقق من البريد'),
+    ],
+  },
+])
