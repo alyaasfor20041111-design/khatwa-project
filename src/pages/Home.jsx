@@ -4,7 +4,7 @@ import Categories from './home/Categories'
 import JobsShowcase from './home/JobsShowcase'
 import Steps from './home/Steps'
 import WhyUs from './home/WhyUs'
-import BlogPreview from './home/BlogPreview'
+import BlogPreview from '../components/sections/BlogPreview'
 import EmployerCta from './home/EmployerCta'
 import { featuredOffers, latestJobs } from '../data/jobs'
 

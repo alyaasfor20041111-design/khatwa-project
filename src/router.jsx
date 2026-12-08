@@ -5,6 +5,8 @@ import ComingSoon from './pages/ComingSoon'
 import NotFound from './pages/NotFound'
 import Home from './pages/Home'
 import About from './pages/About'
+import Policy from './pages/Policy'
+import Blog from './pages/Blog'
 
 const page = (path, title) => ({ path, element: <ComingSoon title={title} /> })
 
@@ -19,11 +21,11 @@ export const router = createBrowserRouter([
       page('/companies/:id', 'ملف الشركة'),
       page('/pricing', 'الأسعار'),
       page('/checkout', 'عملية الدفع'),
-      page('/blog', 'المدونة'),
+      { path: '/blog', element: <Blog /> },
       { path: '/about', element: <About /> },
       page('/contact', 'التواصل معنا'),
       page('/help', 'مركز المساعدة'),
-      page('/policy', 'السياسة والخصوصية'),
+      { path: '/policy', element: <Policy /> },
       page('/resume', 'السيرة الذاتية'),
       page('/dashboard', 'لوحة التحكم'),
       page('/dashboard/post-job', 'نشر وظيفة'),
