@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import PageShell from '../components/layout/PageShell'
 import PageHero from '../components/ui/PageHero'
 import SearchBar from '../components/ui/SearchBar'
-import AudienceTabs from '../components/ui/AudienceTabs'
+import PillTabs from '../components/ui/PillTabs'
 import DashedCta from '../components/ui/DashedCta'
 import Modal from '../components/ui/Modal'
-import { faqs, helpArticles } from '../data/help'
+import { audiences, faqs, helpArticles } from '../data/help'
 
 const matches = (audience, text, filter, query) => (filter === 'all' || audience === 'all' || audience === filter) && (!query || text.toLowerCase().includes(query))
 
@@ -33,7 +33,7 @@ function HelpCenter() {
         <div className="mx-auto mt-8 w-full max-w-3xl">
           <SearchBar value={query} onChange={setQuery} placeholder="ابحث عن سؤال، موضوع، أو دليل ارشادي..." className="bg-white shadow-md dark:bg-input-dark" />
         </div>
-        <AudienceTabs value={audience} onChange={setAudience} />
+        <PillTabs options={audiences} value={audience} onChange={setAudience} />
       </PageHero>
 
       {articles.length ? (
@@ -73,7 +73,7 @@ function HelpCenter() {
           <h2 className="text-2xl font-black text-primaryHeading md:text-4xl dark:text-dark-heading">الأسئلة الشائعة وميثاق الاستخدام</h2>
           <p className="mx-auto max-w-2xl text-sm font-medium text-text-muted md:text-base dark:text-text-muted-dark">إجابات سريعة ومباشرة حول آليات الفوترة، حماية الحقوق، والسياسات العامة للمنصة.</p>
         </div>
-        <AudienceTabs value={audience} onChange={setAudience} />
+        <PillTabs options={audiences} value={audience} onChange={setAudience} />
         <div className="mx-auto max-w-4xl space-y-4">
           {questions.map((faq, i) => (
             <details key={faq.question} open={i === 0} className="group rounded-2xl border border-card bg-surface p-5 transition-all duration-300 dark:border-border-dark dark:bg-surface-dark">

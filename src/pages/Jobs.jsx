@@ -4,15 +4,16 @@ import PageShell from '../components/layout/PageShell'
 import PageHero from '../components/ui/PageHero'
 import Pagination from '../components/ui/Pagination'
 import JobListCard from '../components/jobs/JobListCard'
-import FiltersPanel from './jobs/FiltersPanel'
+import SearchWithLocation from '../components/ui/SearchWithLocation'
+import FilterSidebar, { FilterGroup } from '../components/ui/FilterSidebar'
 import { jobListings } from '../data/jobListings'
 import { emptyFilters, filterGroups, locations, sortOptions } from '../data/jobFilters'
 import { filterJobs, sortJobs } from '../utils/jobs'
+import { activeChips } from '../utils/filters'
 
 const perPage = 6
 const noSalary = { min: null, max: null }
-const cell = 'flex min-h-14 items-center gap-3 border-b border-card px-5 focus-within:bg-input/10 md:border-b-0 dark:border-border-dark dark:focus-within:bg-input-dark/20'
-const control = 'w-full border-none bg-transparent py-4 text-sm text-primaryHeading outline-none focus:ring-0 md:text-base dark:text-dark-heading'
+const field = 'w-full rounded-xl border border-card bg-white px-3 py-2 text-xs text-primaryHeading outline-none placeholder:text-text-muted focus:border-button focus:ring-button md:text-sm dark:border-border-dark dark:bg-input-dark dark:text-dark-heading'
 
 function Jobs() {
   const [params] = useSearchParams()
@@ -20,6 +21,7 @@ function Jobs() {
   const [location, setLocation] = useState('')
   const [filters, setFilters] = useState(emptyFilters)
   const [salary, setSalary] = useState(noSalary)
+  const [range, setRange] = useState({ min: '', max: '' })
   const [sort, setSort] = useState('recent')
   const [page, setPage] = useState(1)
 
@@ -33,7 +35,10 @@ function Jobs() {
     setPage(1)
   }
 
+  const applySalary = () => update(setSalary)({ min: range.min === '' ? null : Number(range.min), max: range.max === '' ? null : Number(range.max) })
+
   const clearAll = () => {
+    setRange({ min: '', max: '' })
     setQuery('')
     setLocation('')
     setFilters(emptyFilters)
@@ -42,14 +47,12 @@ function Jobs() {
     setPage(1)
   }
 
-  const chips = filterGroups.flatMap((g) => {
-    const selected = [].concat(filters[g.key]).filter((v) => v !== 'any')
-    return selected.map((value) => ({
-      label: g.options.find((o) => o.value === value).label,
-      remove: () => update(setFilters)({ ...filters, [g.key]: g.type === 'radio' ? 'any' : filters[g.key].filter((v) => v !== value) }),
-    }))
-  })
-  if (salary.min != null || salary.max != null) chips.push({ label: `الراتب ${salary.min ?? 0} - ${salary.max ?? '∞'}`, remove: () => update(setSalary)(noSalary) })
+  const chips = activeChips(filterGroups, filters, update(setFilters))
+  const clearSalary = () => {
+    setRange({ min: '', max: '' })
+    update(setSalary)(noSalary)
+  }
+  if (salary.min != null || salary.max != null) chips.push({ label: `الراتب ${salary.min ?? 0} - ${salary.max ?? '∞'}`, remove: clearSalary })
 
   const changePage = (n) => {
     setPage(n)
@@ -59,30 +62,15 @@ function Jobs() {
   return (
     <PageShell title="البحث عن وظيفة" width="max-w-6xl" className="space-y-8 md:space-y-12">
       <PageHero badge="ابحث عن فرصتك المستقبلية" title="اكتشف أفضل الوظائف على" highlight="منصة خطوة">
-        <form onSubmit={(e) => e.preventDefault()} role="search" className="mx-auto mt-8 w-full max-w-4xl">
-          <div className="grid w-full grid-cols-1 items-stretch overflow-hidden rounded-[2rem] border border-card bg-white shadow-md transition-all duration-300 focus-within:border-button focus-within:ring-2 focus-within:ring-button md:grid-cols-[1fr_auto_1fr_auto] md:rounded-3xl dark:border-border-dark dark:bg-input-dark">
-            <div className={cell}>
-              <i className="fa-solid fa-magnifying-glass text-primaryHeading dark:text-button" />
-              <input type="search" value={query} onChange={(e) => update(setQuery)(e.target.value)} placeholder="المسمى الوظيفي أو الكلمات المفتاحية..." aria-label="المسمى الوظيفي" className={`h-full placeholder:text-text-muted ${control}`} />
-            </div>
-            <div aria-hidden="true" className="hidden w-px shrink-0 self-center bg-card md:block md:h-8 dark:bg-border-dark" />
-            <div className={cell}>
-              <i className="fa-solid fa-location-dot text-primaryHeading dark:text-button" />
-              <select value={location} onChange={(e) => update(setLocation)(e.target.value)} aria-label="الموقع" className={`cursor-pointer appearance-none ${control}`}>
-                <option value="" className="dark:bg-input-dark">كل المواقع</option>
-                {locations.map((city) => (
-                  <option key={city} value={city} className="dark:bg-input-dark">
-                    {city}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <button type="submit" className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 bg-primaryHeading px-10 text-base font-bold text-white shadow-lg transition-all md:w-auto md:rounded-e-2xl dark:bg-button dark:text-button-text-dark">
-              <i className="fa-solid fa-magnifying-glass text-sm" />
-              <span>بحث</span>
-            </button>
-          </div>
-        </form>
+        <SearchWithLocation
+          query={query}
+          onQuery={update(setQuery)}
+          location={location}
+          onLocation={update(setLocation)}
+          placeholder="المسمى الوظيفي أو الكلمات المفتاحية..."
+          allLabel="كل المواقع"
+          options={locations}
+        />
       </PageHero>
 
       <div className="flex flex-col gap-4 pb-2 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
@@ -102,7 +90,26 @@ function Jobs() {
       </div>
 
       <div className="flex flex-col items-start gap-6 md:gap-8 lg:grid lg:grid-cols-[280px_1fr]">
-        <FiltersPanel filters={filters} onChange={update(setFilters)} onSalary={update(setSalary)} onClear={clearAll} chips={chips} />
+        <FilterSidebar
+          title="تصفية الوظائف"
+          clearLabel="مسح الكل"
+          chipsLabel="الفلاتر المطبقة حالياً"
+          groups={filterGroups}
+          values={filters}
+          onChange={update(setFilters)}
+          onClear={clearAll}
+          chips={chips}
+        >
+          <FilterGroup title="الراتب (شهرياً)">
+            <div className="grid grid-cols-2 gap-2">
+              <input type="number" min="0" placeholder="الحد الأدنى" aria-label="الحد الأدنى" value={range.min} onChange={(e) => setRange({ ...range, min: e.target.value })} className={field} />
+              <input type="number" min="0" placeholder="الحد الأعلى" aria-label="الحد الأعلى" value={range.max} onChange={(e) => setRange({ ...range, max: e.target.value })} className={field} />
+            </div>
+            <button type="button" onClick={applySalary} className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-primaryHeading px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:scale-[1.02] active:scale-95 md:text-sm dark:bg-button dark:text-button-text-dark">
+              تطبيق النطاق
+            </button>
+          </FilterGroup>
+        </FilterSidebar>
 
         <section className="w-full min-w-0 scroll-mt-32 space-y-6" id="jobs-grid">
           {visible.length ? (

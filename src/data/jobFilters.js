@@ -1,4 +1,4 @@
-export const locations = ['الرياض', 'جدة', 'الدمام', 'القاهرة', 'أبوظبي', 'عمّان']
+export const locations = ['الرياض', 'جدة', 'الدمام', 'القاهرة', 'أبوظبي', 'عمّان'].map((city) => ({ value: city, label: city }))
 
 export const sortOptions = [
   { value: 'recent', label: 'الأحدث تاريخاً' },
