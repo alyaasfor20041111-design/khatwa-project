@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import AuthLayout, { AuthHeader } from '../../components/auth/AuthLayout'
-import { OutlineButton, SubmitButton } from '../../components/auth/AuthFields'
+import { AuthPrompt, OutlineButton, SubmitButton } from '../../components/auth/AuthFields'
 import { linkClass } from '../../components/auth/styles'
 import Alert from '../../components/ui/Alert'
 
@@ -68,12 +68,7 @@ function Verify() {
         <OutlineButton onClick={() => navigate('/signup')}>رجوع لتعديل البيانات</OutlineButton>
       </form>
 
-      <p className="mt-8 text-center font-secondary text-secondary text-gray-500">
-        لديك حساب بالفعل؟{' '}
-        <Link to="/login" className={linkClass}>
-          تسجيل الدخول
-        </Link>
-      </p>
+      <AuthPrompt text="لديك حساب بالفعل؟" to="/login" link="تسجيل الدخول" />
       <Alert alert={alert} onClose={() => setAlert(null)} />
     </AuthLayout>
   )

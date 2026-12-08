@@ -1,6 +1,7 @@
 import PulseBadge from '../../components/ui/PulseBadge'
 import WavyHighlight from '../../components/ui/WavyHighlight'
 import { visionStats } from '../../data/about'
+import { unsplash } from '../../utils/media'
 
 const avatars = [1, 2, 3].map((n) => `https://i.pravatar.cc/100?u=${n}`)
 
@@ -12,7 +13,7 @@ function Vision() {
           <div className="relative order-2 py-12 md:py-0 lg:order-1">
             <div className="relative mx-auto max-w-[480px] lg:ml-0">
               <div className="group relative z-10 overflow-hidden rounded-[2.5rem] border-4 border-surface shadow-2xl transition-all duration-500 md:rounded-[3.5rem] md:border-[10px] dark:border-surface-dark">
-                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=800" alt="رؤيتنا" className="h-[350px] w-full object-cover transition-transform duration-1000 group-hover:scale-110 md:h-[550px]" />
+                <img src={unsplash('1552664730-d307ca884978', 800)} alt="رؤيتنا" className="h-[350px] w-full object-cover transition-transform duration-1000 group-hover:scale-110 md:h-[550px]" />
                 <div className="absolute inset-0 bg-gradient-to-tr from-button/30 to-transparent mix-blend-overlay" />
               </div>
 

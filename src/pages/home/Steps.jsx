@@ -1,8 +1,8 @@
 import { steps } from '../../data/home'
+import { unsplash } from '../../utils/media'
 
 const background = {
-  backgroundImage:
-    "linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2000&auto=format&fit=crop')",
+  backgroundImage: `linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url(${unsplash('1522202176988-66273c2fd55f', 2000)})`,
 }
 
 function Steps() {

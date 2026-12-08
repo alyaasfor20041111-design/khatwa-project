@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import OutlinedField from '../../components/dashboard/OutlinedField'
-import Panel from '../../components/dashboard/Panel'
+import SectionCard from '../../components/dashboard/SectionCard'
+import TagList from '../../components/dashboard/TagList'
 import Alert from '../../components/ui/Alert'
 import Toast from '../../components/ui/Toast'
 import { useStoredState } from '../../hooks/useStoredState'
@@ -28,48 +29,12 @@ import {
 const DRAFT_KEY = 'khattwa-post-job-draft'
 const grid = 'grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2'
 
-function FormSection({ title, icon, required, optional, hint, children }) {
-  return (
-    <Panel className="bg-white p-6 dark:bg-surface-dark">
-      <div className={hint ? 'mb-6' : 'mb-8'}>
-        <h2 className="flex items-center gap-2 font-bold text-primaryHeading dark:text-white">
-          <i className={`fa-solid ${icon} text-sm text-button`} />
-          <span className="text-base">{title}</span>
-          {required && <span className="font-normal text-red-500">*</span>}
-          {optional && <span className="mr-1 text-xs text-gray-400 dark:text-card/30">(اختياري)</span>}
-        </h2>
-        {hint && <p className="mt-1.5 text-xs font-bold text-gray-400 dark:text-card/40">{hint}</p>}
-      </div>
-      {children}
-    </Panel>
-  )
-}
-
 function Choice({ type = 'checkbox', label, ...props }) {
   return (
     <label className="group flex cursor-pointer items-center gap-3 rounded-xl border border-gray-100 bg-input/50 px-4 py-3.5 text-sm font-bold text-primaryHeading transition hover:border-button dark:border-card-dark dark:bg-input-dark/30 dark:text-card">
       <input type={type} className="h-4 w-4 shrink-0 cursor-pointer accent-button" {...props} />
       <span className="transition-colors group-hover:text-button">{label}</span>
     </label>
-  )
-}
-
-function Chips({ items }) {
-  if (!items.length) return null
-
-  return (
-    <ul className="mt-4 flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li key={item.label} className="inline-flex items-center gap-1 rounded-full border border-card bg-input px-3 py-1 text-xs font-bold text-primaryHeading md:text-sm dark:border-border-dark dark:bg-card-dark dark:text-button">
-          {item.label}
-          {item.onRemove && (
-            <button type="button" onClick={item.onRemove} aria-label={`إزالة ${item.label}`} className="mr-1 cursor-pointer rounded-full p-0.5 hover:bg-card dark:hover:bg-input-dark">
-              <i className="fa-solid fa-xmark text-[10px]" />
-            </button>
-          )}
-        </li>
-      ))}
-    </ul>
   )
 }
 
@@ -92,7 +57,10 @@ function PostJob() {
       ),
     )
 
-  const chipsFor = (key, options) => options.filter((o) => form[key].includes(o.id)).map((o) => ({ label: o.label, onRemove: () => toggle(key, o.id) }))
+  const chipsFor = (key, options) => {
+    const selected = options.filter((o) => form[key].includes(o.id))
+    return <TagList className="mt-4" items={selected} onRemove={(i) => toggle(key, selected[i].id)} />
+  }
 
   const fail = (message) => setToast({ tone: 'error', message })
 
@@ -132,7 +100,7 @@ function PostJob() {
 
   return (
     <form onSubmit={submit} noValidate className="mt-2 w-full space-y-6 px-4 pt-4 sm:px-6 lg:px-8">
-      <FormSection title="مقدمة الوظيفة" icon="fa-briefcase">
+      <SectionCard title="مقدمة الوظيفة" icon="fa-solid fa-briefcase">
         <div className={grid}>
           <OutlinedField label="المسمى الوظيفي" required value={form.jobTitle} onChange={set('jobTitle')} />
           <OutlinedField as="select" label="تصنيف الوظيفة" required value={form.jobCategory} onChange={set('jobCategory')}>
@@ -143,14 +111,14 @@ function PostJob() {
             {orgLevels.map((l) => <option key={l} className="dark:bg-bg-dark">{l}</option>)}
           </OutlinedField>
         </div>
-      </FormSection>
+      </SectionCard>
 
-      <FormSection title="نوع التوظيف" icon="fa-business-time" required hint="مطلوب: اختر خيارًا واحدًا على الأقل (يمكن اختيار أكثر من نوع).">
+      <SectionCard title="نوع التوظيف" icon="fa-solid fa-business-time" required hint="مطلوب: اختر خيارًا واحدًا على الأقل (يمكن اختيار أكثر من نوع).">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{checkGroup('employment', employmentTypes)}</div>
-        <Chips items={chipsFor('employment', employmentTypes)} />
-      </FormSection>
+        {chipsFor('employment', employmentTypes)}
+      </SectionCard>
 
-      <FormSection title="موقع العمل" icon="fa-location-dot" optional>
+      <SectionCard title="موقع العمل" icon="fa-solid fa-location-dot" optional>
         <div className={grid}>
           <OutlinedField as="select" label="الدولة / المنطقة" value={form.locCountry} onChange={set('locCountry')}>
             <option value="" className="dark:bg-bg-dark">اختر الدولة / المنطقة</option>
@@ -158,10 +126,10 @@ function PostJob() {
           </OutlinedField>
           <OutlinedField label="المدينة" optional value={form.locCity} onChange={set('locCity')} />
         </div>
-        <Chips items={location ? [{ label: location }] : []} />
-      </FormSection>
+        <TagList className="mt-4" items={location ? [{ label: location }] : []} />
+      </SectionCard>
 
-      <FormSection title="الراتب والمزايا المالية" icon="fa-money-bill-wave" optional>
+      <SectionCard title="الراتب والمزايا المالية" icon="fa-solid fa-money-bill-wave" optional>
         <div className="max-w-md space-y-3">
           <OutlinedField label="الحد الأدنى للراتب (ر.س شهريًا)" optional type="number" min="0" placeholder="مثال: 8000" value={form.salaryAmount} onChange={set('salaryAmount')} />
           <p className="flex items-start gap-1.5 px-1 text-[11px] font-bold text-gray-400 dark:text-card/40">
@@ -175,15 +143,15 @@ function PostJob() {
         <p className="mt-3 flex items-center gap-1.5 px-1 text-[11px] font-bold text-red-500 dark:text-red-400">
           <i className="fa-solid fa-fire text-xs" /> الوظائف التي تعرض راتبًا منصفًا تحصل عادةً على طلبات أكثر.
         </p>
-        <Chips items={salaryChips} />
-      </FormSection>
+        <TagList className="mt-4" items={salaryChips} />
+      </SectionCard>
 
-      <FormSection title="مزايا تفضيلية" icon="fa-gift" optional hint="حدّد المزايا التي تنطبق على هذه الوظيفة.">
+      <SectionCard title="مزايا تفضيلية" icon="fa-solid fa-gift" optional hint="حدّد المزايا التي تنطبق على هذه الوظيفة.">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{checkGroup('benefits', benefits)}</div>
-        <Chips items={chipsFor('benefits', benefits)} />
-      </FormSection>
+        {chipsFor('benefits', benefits)}
+      </SectionCard>
 
-      <FormSection title="شروط التنفيذ" icon="fa-user-shield" optional>
+      <SectionCard title="شروط التنفيذ" icon="fa-solid fa-user-shield" optional>
         <div className={grid}>
           <OutlinedField label="الحد الأدنى للعمر" type="number" min="18" value={form.ageMin} onChange={set('ageMin')} />
           <OutlinedField label="الحد الأعلى للعمر" optional type="number" min="18" placeholder="مثال: 45" value={form.ageMax} onChange={set('ageMax')} />
@@ -194,14 +162,14 @@ function PostJob() {
           </legend>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">{checkGroup('gender', genders, 'radio')}</div>
         </fieldset>
-        <Chips items={conditionChips} />
-      </FormSection>
+        <TagList className="mt-4" items={conditionChips} />
+      </SectionCard>
 
-      <FormSection title="الخبرة المطلوبة" icon="fa-graduation-cap" required hint="مطلوب: اختر مستوى الخبرة المناسب لهذه الوظيفة.">
+      <SectionCard title="الخبرة المطلوبة" icon="fa-solid fa-graduation-cap" required hint="مطلوب: اختر مستوى الخبرة المناسب لهذه الوظيفة.">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{checkGroup('experience', experienceLevels, 'radio')}</div>
-      </FormSection>
+      </SectionCard>
 
-      <FormSection title="متطلبات الإكمال" icon="fa-circle-check" optional hint="فعّل ما ينطبق على عملية التوظيف أو التعليم.">
+      <SectionCard title="متطلبات الإكمال" icon="fa-solid fa-circle-check" optional hint="فعّل ما ينطبق على عملية التوظيف أو التعليم.">
         <div className="flex flex-col gap-3">{checkGroup('completion', completionRequirements)}</div>
         <div className="mt-8 border-t border-gray-100 pt-6 dark:border-card-dark/40">
           <p className="mb-6 flex items-center gap-1.5 text-xs font-bold text-gray-400 dark:text-card/40">
@@ -212,9 +180,9 @@ function PostJob() {
             <OutlinedField label="المستوى التعليمي" optional placeholder="مثال: تقنية معلومات، بكالوريوس" value={form.fieldEducation} onChange={set('fieldEducation')} />
           </div>
         </div>
-      </FormSection>
+      </SectionCard>
 
-      <FormSection title="المهارات واللغات" icon="fa-laptop-code" optional>
+      <SectionCard title="المهارات واللغات" icon="fa-solid fa-laptop-code" optional>
         <div className={grid}>
           <OutlinedField label="اللغة" placeholder="مثال: العربية" value={form.language} onChange={set('language')} />
           <OutlinedField as="select" label="مستوى الإتقان" value={form.languageLevel} onChange={set('languageLevel')}>
@@ -232,9 +200,9 @@ function PostJob() {
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{checkGroup('softSkills', softSkills)}</div>
         </fieldset>
-      </FormSection>
+      </SectionCard>
 
-      <FormSection title="وصف الوظيفة والعمل" icon="fa-file-signature">
+      <SectionCard title="وصف الوظيفة والعمل" icon="fa-solid fa-file-signature">
         <div className={grid}>
           <OutlinedField label="ساعات وأيام العمل" optional placeholder="مثال: الأحد–الخميس 9–5" value={form.workHours} onChange={set('workHours')} />
           <OutlinedField as="select" label="السفر المطلوب" optional value={form.travel} onChange={set('travel')}>
@@ -247,7 +215,7 @@ function PostJob() {
             {form.jobDescription.length}/{DESCRIPTION_MAX}
           </p>
         </div>
-      </FormSection>
+      </SectionCard>
 
       <div className="my-12 flex flex-wrap justify-center gap-3">
         <button type="submit" className="inline-flex min-w-[14rem] cursor-pointer items-center justify-center gap-2 rounded-xl bg-button px-8 py-3.5 text-sm font-bold text-button-text-dark shadow-lg transition hover:bg-button-hover">

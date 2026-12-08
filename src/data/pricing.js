@@ -1,3 +1,5 @@
+import { square } from '../utils/media'
+
 export const billingPeriods = [
   { id: 'monthly', label: 'شهري' },
   { id: 'yearly', label: 'سنوي' },
@@ -23,10 +25,9 @@ export const pricingFaqs = [
   { question: 'هل تقدمون استرداداً للأموال؟', answer: 'نعم، نحن نضمن رضا عملائنا. إذا لم تكن راضياً عن الخدمة خلال أول 14 يوماً، يمكنك طلب استرداد كامل المبلغ.' },
 ]
 
-const face = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=150&h=150`
 
 export const reviews = [
-  { name: 'ماريا خطاب', role: 'محاسبة مالية', rating: 2.5, text: 'واجهت بعض التحديات في البداية مع سرعة الرد، لكن جودة الوظائف المعروضة ممتازة.', likes: 152, dislikes: 32, image: face('1494790108377-be9c29b29330') },
-  { name: 'ابراهيم عيسى', role: 'مهندس تقني', rating: 4.3, text: 'المنصّة جيدة جداً، استطعت من خلالها بناء شبكة علاقات مهنية قوية.', likes: 102, dislikes: 82, image: face('1507003211169-0a1dd7228f2d'), featured: true },
-  { name: 'أحمد إبراهيم', role: 'مبرمج برمجيات', rating: 4.5, text: 'أفضل تجربة بحث عن عمل خضتها حتى الآن. واجهة المستخدم سلسة.', likes: 255, dislikes: 52, image: face('1500648767791-00dcc994a43e') },
+  { name: 'ماريا خطاب', role: 'محاسبة مالية', rating: 2.5, text: 'واجهت بعض التحديات في البداية مع سرعة الرد، لكن جودة الوظائف المعروضة ممتازة.', likes: 152, dislikes: 32, image: square('1494790108377-be9c29b29330', 150) },
+  { name: 'ابراهيم عيسى', role: 'مهندس تقني', rating: 4.3, text: 'المنصّة جيدة جداً، استطعت من خلالها بناء شبكة علاقات مهنية قوية.', likes: 102, dislikes: 82, image: square('1507003211169-0a1dd7228f2d', 150), featured: true },
+  { name: 'أحمد إبراهيم', role: 'مبرمج برمجيات', rating: 4.5, text: 'أفضل تجربة بحث عن عمل خضتها حتى الآن. واجهة المستخدم سلسة.', likes: 255, dislikes: 52, image: square('1500648767791-00dcc994a43e', 150) },
 ]

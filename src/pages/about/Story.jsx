@@ -1,5 +1,6 @@
 import PulseBadge from '../../components/ui/PulseBadge'
 import { storyStats } from '../../data/about'
+import { unsplash } from '../../utils/media'
 
 function Story() {
   return (
@@ -39,10 +40,10 @@ function Story() {
             <div className="relative mx-auto aspect-square w-full max-w-[500px] lg:mr-auto lg:ml-0">
               <div className="absolute -top-10 -right-10 h-32 w-32 animate-pulse rounded-full bg-button/20 blur-3xl dark:bg-button/10" />
               <div className="group absolute top-0 left-0 z-20 h-[85%] w-[85%] overflow-hidden rounded-[2.5rem] border-4 border-surface shadow-2xl md:rounded-[3.5rem] md:border-[10px] dark:border-surface-dark">
-                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800" alt="الفريق" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img src={unsplash('1522071820081-009f0129c71c', 800)} alt="الفريق" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
               </div>
               <div className="absolute right-0 bottom-0 z-30 hidden h-[55%] w-[55%] animate-float overflow-hidden rounded-[1.5rem] border-4 border-surface shadow-2xl sm:block md:rounded-[2.5rem] md:border-[10px] dark:border-surface-dark">
-                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&q=80&w=600" alt="بيئة العمل" className="h-full w-full object-cover" />
+                <img src={unsplash('1556761175-b413da4baf72', 600)} alt="بيئة العمل" className="h-full w-full object-cover" />
               </div>
               <div className="absolute -top-4 -right-4 z-40 animate-bounce-slow rounded-2xl border border-card bg-surface p-3 shadow-2xl sm:top-10 sm:-right-8 md:rounded-3xl md:p-5 dark:border-border-dark dark:bg-surface-dark">
                 <div className="flex items-center gap-3">

@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
 import { supportLinks } from '../../data/navigation'
+import PingDot from '../ui/PingDot'
 
 function TopBar() {
   return (
     <div className="hidden items-center justify-between border-b bg-primaryHeading px-12 py-1.5 md:flex dark:border-white/5 dark:bg-night">
       <div className="flex items-center gap-2">
-        <span className="relative flex h-2 w-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-button opacity-75" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-button" />
-        </span>
+        <PingDot />
         <span className="text-[10px] font-bold tracking-widest text-card dark:text-button">منصة التوظيف الأولى</span>
       </div>
 

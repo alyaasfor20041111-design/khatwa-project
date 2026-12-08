@@ -1,4 +1,6 @@
-const background = { backgroundImage: "url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1500&auto=format&fit=crop')" }
+import { unsplash } from '../../utils/media'
+
+const background = { backgroundImage: `url(${unsplash('1521737711867-e3b97375f902', 1500)})` }
 const chip = 'flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white backdrop-blur-md'
 
 function FeaturedGuide() {

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthLayout, { AuthHeader } from '../../components/auth/AuthLayout'
-import { AuthInput, OutlineButton, SubmitButton } from '../../components/auth/AuthFields'
+import { AuthInput, AuthPrompt, OutlineButton, SubmitButton } from '../../components/auth/AuthFields'
 import { linkClass } from '../../components/auth/styles'
 import Alert from '../../components/ui/Alert'
 
@@ -43,12 +43,7 @@ function Login() {
         <OutlineButton icon="google">الدخول بواسطة جوجل</OutlineButton>
       </form>
 
-      <p className="mt-8 text-center font-secondary text-secondary text-gray-500">
-        ليس لديك حساب؟{' '}
-        <Link to="/signup" className={linkClass}>
-          سجل الآن
-        </Link>
-      </p>
+      <AuthPrompt text="ليس لديك حساب؟" to="/signup" link="سجل الآن" />
       <Alert alert={alert} onClose={() => setAlert(null)} />
     </AuthLayout>
   )

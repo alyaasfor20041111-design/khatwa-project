@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import googleIcon from '../../assets/images/login-signup/google.svg'
-import { inputClass } from './styles'
-
+import { inputClass, linkClass } from './styles'
 
 export function AuthInput({ id, label, required, type = 'text', ...props }) {
   const [visible, setVisible] = useState(false)
@@ -53,5 +53,16 @@ export function OutlineButton({ children, onClick, icon }) {
         {children}
       </button>
     </>
+  )
+}
+
+export function AuthPrompt({ text, to, link }) {
+  return (
+    <p className="mt-8 text-center font-secondary text-secondary text-gray-500">
+      {text}{' '}
+      <Link to={to} className={linkClass}>
+        {link}
+      </Link>
+    </p>
   )
 }
