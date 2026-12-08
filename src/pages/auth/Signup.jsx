@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import AuthLayout, { AuthHeader } from '../../components/auth/AuthLayout'
-import { AuthInput, OutlineButton, SubmitButton, TextButton } from '../../components/auth/AuthFields'
-import { inputClass, linkClass } from '../../components/auth/styles'
+import { AuthInput, AuthPrompt, OutlineButton, SubmitButton, TextButton } from '../../components/auth/AuthFields'
+import { inputClass } from '../../components/auth/styles'
 import Alert from '../../components/ui/Alert'
 
 const steps = [
@@ -108,12 +108,7 @@ function Signup() {
       {step === 0 && (
         <>
           <OutlineButton icon="google">التسجيل بواسطة جوجل</OutlineButton>
-          <p className="mt-8 text-center font-secondary text-secondary text-gray-500">
-            لديك حساب بالفعل؟{' '}
-            <Link to="/login" className={linkClass}>
-              تسجيل الدخول
-            </Link>
-          </p>
+          <AuthPrompt text="لديك حساب بالفعل؟" to="/login" link="تسجيل الدخول" />
         </>
       )}
       <Alert alert={alert} onClose={() => setAlert(null)} />

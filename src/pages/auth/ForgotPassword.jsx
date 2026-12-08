@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import AuthLayout, { AuthHeader } from '../../components/auth/AuthLayout'
-import { AuthInput, OutlineButton, SubmitButton } from '../../components/auth/AuthFields'
+import { AuthInput, AuthPrompt, OutlineButton, SubmitButton } from '../../components/auth/AuthFields'
 import { linkClass } from '../../components/auth/styles'
 import Alert from '../../components/ui/Alert'
 
@@ -47,12 +47,7 @@ function ForgotPassword() {
       )}
 
       <OutlineButton onClick={() => navigate('/login')}>العودة لتسجيل الدخول</OutlineButton>
-      <p className="mt-8 text-center font-secondary text-secondary text-gray-500">
-        تواجه مشكلة؟{' '}
-        <Link to="/contact" className={linkClass}>
-          اتصل بالدعم الفني
-        </Link>
-      </p>
+      <AuthPrompt text="تواجه مشكلة؟" to="/contact" link="اتصل بالدعم الفني" />
       <Alert alert={alert} onClose={() => setAlert(null)} />
     </AuthLayout>
   )

@@ -8,6 +8,7 @@ import SlideLink from '../components/ui/SlideLink'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { companies } from '../data/companies'
 import { companyProfile as profile, profileTabs } from '../data/companyProfile'
+import CenterHeading from '../components/ui/CenterHeading'
 
 const tabIds = profileTabs.map((t) => t.id)
 const iconButton = 'inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-card bg-input text-primaryHeading transition-all hover:scale-105 dark:border-border-dark dark:bg-input-dark dark:text-button'
@@ -134,13 +135,7 @@ function CompanyProfile() {
 
           <section id="cp-overview" className="scroll-mt-44 overflow-hidden py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="mb-16 space-y-4 text-center">
-                <h2 className="text-3xl leading-tight font-black text-primaryHeading md:text-5xl dark:text-dark-heading">ماذا يقولون عن العمل معنا؟</h2>
-                <p className="mx-auto max-w-2xl px-4 text-sm leading-relaxed font-medium text-text-muted sm:text-base dark:text-text-muted-dark">
-                  آراء وتقييمات حقيقية من موظفينا وكوادرنا حول بيئة العمل، التطور المهني، والشفافية داخل الشركة.
-                </p>
-                <div className="mx-auto h-1.5 w-24 rounded-full bg-button opacity-80" />
-              </div>
+              <CenterHeading title="ماذا يقولون عن العمل معنا؟" subtitle="آراء وتقييمات حقيقية من موظفينا وكوادرنا حول بيئة العمل، التطور المهني، والشفافية داخل الشركة." line className="mb-16 space-y-4" />
               <div className="grid grid-cols-1 items-stretch justify-items-center gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {profile.reviews.map((review) => (
                   <ReviewCard key={review.name} review={review} />

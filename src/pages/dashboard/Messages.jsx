@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { conversations as initial } from '../../data/messages'
 
+const fieldClass = 'rounded-xl border border-gray-50 bg-input p-2.5 text-sm outline-none focus:border-icon focus:ring-2 focus:ring-icon/10 dark:border-border-dark/30 dark:bg-input-dark/60 dark:text-white'
+
 function ConversationItem({ chat, active, onSelect }) {
   const last = chat.messages.at(-1)
 
@@ -81,7 +83,7 @@ function Thread({ chat, onSend, onBack }) {
           onChange={(e) => setText(e.target.value)}
           placeholder="اكتب رسالتك..."
           aria-label="اكتب رسالتك"
-          className="flex-1 rounded-xl border border-gray-50 bg-input p-2.5 text-sm outline-none focus:border-icon focus:ring-2 focus:ring-icon/10 dark:border-border-dark/30 dark:bg-input-dark/60 dark:text-white"
+          className={`flex-1 ${fieldClass}`}
         />
         <button type="submit" aria-label="إرسال" className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-button text-white transition hover:bg-button-hover">
           <i className="fa-solid fa-paper-plane" />
@@ -119,7 +121,7 @@ function Messages() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="ابحث في المحادثات..."
               aria-label="ابحث في المحادثات"
-              className="w-full rounded-xl border border-gray-50 bg-input p-2.5 pr-10 pl-4 text-sm outline-none focus:border-icon focus:ring-2 focus:ring-icon/10 dark:border-border-dark/30 dark:bg-input-dark/60 dark:text-white"
+              className={`w-full pr-10 pl-4 ${fieldClass}`}
             />
             <i className="fa-solid fa-magnifying-glass absolute top-3.5 right-3 text-xs text-gray-300 dark:text-card/30" />
           </div>

@@ -3,6 +3,7 @@ import Accordion from '../components/ui/Accordion'
 import PlanCard from './pricing/PlanCard'
 import ReviewCard from '../components/cards/ReviewCard'
 import { billingPeriods, plans, pricingFaqs, reviews } from '../data/pricing'
+import CenterHeading from '../components/ui/CenterHeading'
 
 const section = 'bg-input font-primary transition-colors duration-500 dark:bg-bg-dark'
 
@@ -49,20 +50,14 @@ function Pricing() {
 
       <section className={`py-12 md:py-24 ${section}`}>
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="mb-12 space-y-3 text-center">
-            <h2 className="text-3xl leading-tight font-black text-primaryHeading md:text-5xl dark:text-dark-heading">الأسئلة الشائعة حول الأسعار</h2>
-            <p className="text-base font-medium text-text-muted opacity-80 md:text-xl dark:text-text-muted-dark">كل ما تحتاج إلى معرفته حول خططنا، والمدفوعات، والسياسات.</p>
-          </div>
+          <CenterHeading title="الأسئلة الشائعة حول الأسعار" subtitle="كل ما تحتاج إلى معرفته حول خططنا، والمدفوعات، والسياسات." />
           <Accordion items={pricingFaqs} />
         </div>
       </section>
 
       <section className={`overflow-hidden py-16 md:py-24 ${section}`}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-16 space-y-4 text-center">
-            <h2 className="text-3xl leading-tight font-black text-primaryHeading md:text-5xl dark:text-dark-heading">ماذا يقول عملائنا؟</h2>
-            <div className="mx-auto h-1.5 w-24 rounded-full bg-button" />
-          </div>
+          <CenterHeading title="ماذا يقول عملائنا؟" line className="mb-16 space-y-4" />
           <div className="grid grid-cols-1 items-stretch justify-items-center gap-8 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((review) => (
               <ReviewCard key={review.name} review={review} />

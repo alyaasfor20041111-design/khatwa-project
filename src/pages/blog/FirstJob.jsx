@@ -1,3 +1,5 @@
+import { unsplash } from '../../utils/media'
+
 function FirstJob() {
   return (
     <section id="start" className="relative scroll-mt-44 py-12 md:py-20">
@@ -20,7 +22,7 @@ function FirstJob() {
           <div className="group relative w-full md:w-1/2">
             <div className="absolute -inset-4 rounded-[2.5rem] bg-button/10 blur-2xl transition-all group-hover:bg-button/20" />
             <img
-              src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1000&auto=format&fit=crop"
+              src={unsplash('1515378791036-0648a3ef77b2', 1000)}
               alt="الخطوة الأولى في العمل"
               className="relative h-[350px] w-full rounded-[2rem] border border-card object-cover shadow-2xl md:h-[450px] dark:border-border-dark"
             />

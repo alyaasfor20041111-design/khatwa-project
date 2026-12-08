@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import WavyHighlight from '../components/ui/WavyHighlight'
 import { contactDetails, contactFields, floatingSocials } from '../data/contact'
+import PillBadge from '../components/ui/PillBadge'
 
 const fieldClass = 'w-full rounded-2xl border border-card bg-input px-5 font-medium shadow-inner outline-none transition-all focus:border-button focus:ring-4 focus:ring-button/10 dark:border-border-dark dark:bg-input-dark dark:text-white'
 const emptyForm = Object.fromEntries([...contactFields.map((f) => [f.name, '']), ['message', '']])
@@ -37,13 +38,7 @@ function Contact() {
 
       <div className="relative z-10 mx-auto w-full max-w-6xl space-y-12">
         <header className="space-y-6 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-button/20 bg-surface px-4 py-1.5 text-xs font-bold text-primaryHeading shadow-sm md:text-sm dark:border-button/40 dark:bg-card-dark dark:text-button">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-button opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-button" />
-            </span>
-            نحن هنا للاستماع إليك
-          </div>
+          <PillBadge className="bg-surface shadow-sm">نحن هنا للاستماع إليك</PillBadge>
           <h1 className="text-4xl leading-tight font-black text-primaryHeading sm:text-5xl md:text-7xl dark:text-dark-heading">
             تواصل <WavyHighlight lineClassName="h-3 text-button/30">معنا</WavyHighlight>
           </h1>

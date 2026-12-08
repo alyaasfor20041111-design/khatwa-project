@@ -4,6 +4,7 @@ import PageShell from '../components/layout/PageShell'
 import FloatingInput from '../components/ui/FloatingInput'
 import Modal from '../components/ui/Modal'
 import { defaultPlan, paymentMethods, planPerks } from '../data/checkout'
+import CenterHeading from '../components/ui/CenterHeading'
 
 const emptyForm = { email: '', password: '', confirm: '', firstName: '', lastName: '' }
 
@@ -34,10 +35,7 @@ function Checkout() {
         </Link>
       </div>
 
-      <header className="space-y-4 py-8 text-center">
-        <h1 className="text-3xl leading-tight font-black text-primaryHeading md:text-5xl dark:text-dark-heading">عمليات الدفع</h1>
-        <p className="text-lg font-medium text-text-muted opacity-80 md:text-xl dark:text-text-muted-dark">أتمم عملية الشراء بأمان وسهولة</p>
-      </header>
+      <CenterHeading as="h1" title="عمليات الدفع" subtitle="أتمم عملية الشراء بأمان وسهولة" className="space-y-4 py-8" />
 
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2">
         <div className="w-full rounded-[2.5rem] border border-card bg-surface p-8 shadow-sm transition-all duration-500 md:p-10 dark:border-border-dark dark:bg-surface-dark">
